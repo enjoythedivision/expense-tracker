@@ -5,7 +5,7 @@ export default function InputBar({itemToEdit, handleChange, handleSaveChanges}) 
       <input type="text" name="amount" placeholder="Amount" value={itemToEdit ? itemToEdit.amount : ""} onChange={handleChange}/>
       <input type="text" name="category" placeholder="Category" value={itemToEdit ? itemToEdit.category : ""} onChange={handleChange}/>
       <input type="text" name="date" placeholder="Date" value={itemToEdit ? itemToEdit.date : ""} onChange={handleChange}/>
-      <button>Save changes</button>
+      <button>{itemToEdit ? "Save changes" : "Add item"}</button>
     </form>
   );
 }
