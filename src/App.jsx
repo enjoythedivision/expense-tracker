@@ -217,6 +217,13 @@ function App() {
     } else {
       setExpenses([...expenses, formData]);
     }
+    setFormData({
+      id: null,
+      title: "",
+      amount: "",
+      category: "",
+      date: "",
+    });
   };
 
   return (
