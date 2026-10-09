@@ -1,0 +1,12 @@
+.expense-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.expense-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
