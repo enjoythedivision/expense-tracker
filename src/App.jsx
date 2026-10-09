@@ -203,7 +203,7 @@ function App() {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: (e.target.name === "amount" ? Number(e.target.value): e.target.value),
     });
   };
 
@@ -215,8 +215,13 @@ function App() {
       );
       setExpenses(updatedItems);
     } else {
-      setExpenses([...expenses, formData]);
+      const newExpense = {
+        ...formData,
+        id: Date.now(),
+      };
+      setExpenses([...expenses, newExpense]);
     }
+
     setFormData({
       id: null,
       title: "",
