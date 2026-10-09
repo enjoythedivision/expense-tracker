@@ -1,7 +1,7 @@
 export default function Stats({ expenses }) {
   return (
     <div className="stats">
-      {expenses ? (
+      {expenses.length > 0 ? (
         <>
           <div>
             <h2>Total expenses:</h2>
@@ -26,7 +26,6 @@ export default function Stats({ expenses }) {
       ) : (
         "Start adding expenses to generate stats."
       )}
-      ;
     </div>
   );
 }
