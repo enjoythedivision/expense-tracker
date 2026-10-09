@@ -185,18 +185,41 @@ function App() {
   const [itemToEdit, setItemToEdit] = useState(null);
 
   const handleDeleteItem = (id) => {
-    const updatedItems = expenses.filter(exp => exp.id !== id)
+    const updatedItems = expenses.filter((exp) => exp.id !== id);
     setExpenses(updatedItems);
   };
 
   const handleEditItem = (id) => {
+    const itemToEdit = expenses.filter((exp) => exp.id === id);
+    setItemToEdit(...itemToEdit);
+  };
 
+  const handleChange = (e) => {
+    setItemToEdit({
+      ...itemToEdit,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSaveChanges = (e) => {
+    e.preventDefault();
+    const updatedItems = expenses.map((exp) =>
+      exp.id === itemToEdit.id ? itemToEdit : exp,
+    );
+    setExpenses(updatedItems);
   };
 
   return (
     <>
       <Header />
-      <MainContent expenses={expenses} onEdit={handleEditItem} onDelete={handleDeleteItem}/>
+      <MainContent
+        expenses={expenses}
+        onEdit={handleEditItem}
+        onDelete={handleDeleteItem}
+        itemToEdit={itemToEdit}
+        handleChange={handleChange}
+        handleSaveChanges={handleSaveChanges}
+      />
     </>
   );
 }
