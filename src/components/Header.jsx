@@ -6,7 +6,6 @@ export default function Header({ month, year }) {
   return (
     <header className="expense-header">
       <h1>Expense List</h1>
-      <span>{month ?? today.toLocaleString("en-US", { month: "long" })} {year ?? today.getFullYear()}</span>
     </header>
   );
 }

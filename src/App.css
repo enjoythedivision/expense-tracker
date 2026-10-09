@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f7f7f4;
+  color: #292e2b;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#root { max-width: 1080px; margin: 0 auto; padding: 48px 32px 64px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.expense-form {
+  display: grid;
+  grid-template-columns: 1.5fr .8fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  padding: 24px 0 32px;
+  border-bottom: 1px solid #dcded7;
+}
+
+.expense-form label { display: grid; gap: 7px; font-size: 12px; font-weight: 500; }
+.expense-form input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #cdd1c8;
+  border-radius: 4px;
+  background: #fff;
+  color: #292e2b;
+  font-size: 14px;
+}
+input::placeholder { color: #8b9087; }
+.expense-form > button {
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid #344c3c;
+  border-radius: 4px;
+  background: #344c3c;
+  color: #fff;
+  font-weight: 500;
+}
+.expense-form > button:hover { background: #263b2d; }
+:focus-visible { outline: 2px solid #59785e; outline-offset: 3px; }
+
+.expense-table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+caption { padding: 28px 0 18px; text-align: left; font-size: 16px; font-weight: 500; }
+caption span { margin-left: 12px; font-size: 12px; font-weight: 400; color: #73796f; }
+thead { background: #eeefe9; }
+thead th { padding: 11px 16px; color: #646c60; font-size: 12px; font-weight: 500; text-align: left; }
+tbody th, tbody td { padding: 14px 16px; border-bottom: 1px solid #e2e4dc; text-align: left; }
+tbody th { font-weight: 500; width: 30%; }
+tbody tr:hover { background: #f0f2ec; }
+.expense-amount { font-variant-numeric: tabular-nums; }
+tbody td:nth-child(3), tbody td:nth-child(4) { color: #73796f; }
+.actions-heading { text-align: right; }
+.expense-action { width: 1%; padding-left: 8px; padding-right: 8px; }
+.expense-action:last-child { padding-right: 16px; }
+.text-button { padding: 4px 6px; border: 0; border-radius: 3px; background: transparent; color: #344c3c; font-size: 12px; }
+.text-button:hover { background: #e4e8df; }
+.delete-button { color: #93685b; }
+.delete-button:hover { background: #f0e6e1; }
+
+@media (max-width: 760px) {
+  #root { padding: 28px 20px 40px; }
+  .expense-form { grid-template-columns: 1fr 1fr; }
+  .expense-form > button { grid-column: 1 / -1; }
+  table { min-width: 640px; }
+}
+@media (max-width: 400px) {
+  .expense-form { grid-template-columns: 1fr; }
+}

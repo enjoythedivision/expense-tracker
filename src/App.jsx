@@ -182,7 +182,13 @@ function App() {
     },
   ]);
 
-  const [itemToEdit, setItemToEdit] = useState(null);
+  const [formData, setFormData] = useState({
+    id: null,
+    title: "",
+    amount: "",
+    category: "",
+    date: "",
+  });
 
   const handleDeleteItem = (id) => {
     const updatedItems = expenses.filter((exp) => exp.id !== id);
@@ -190,23 +196,27 @@ function App() {
   };
 
   const handleEditItem = (id) => {
-    const itemToEdit = expenses.filter((exp) => exp.id === id);
-    setItemToEdit(...itemToEdit);
+    const item = expenses.filter((exp) => exp.id === id);
+    setFormData(...item);
   };
 
   const handleChange = (e) => {
-    setItemToEdit({
-      ...itemToEdit,
+    setFormData({
+      ...formData,
       [e.target.name]: e.target.value,
     });
   };
 
   const handleSaveChanges = (e) => {
     e.preventDefault();
-    const updatedItems = expenses.map((exp) =>
-      exp.id === itemToEdit.id ? itemToEdit : exp,
-    );
-    setExpenses(updatedItems);
+    if (formData.id !== null) {
+      const updatedItems = expenses.map((exp) =>
+        exp.id === formData.id ? formData : exp,
+      );
+      setExpenses(updatedItems);
+    } else {
+      setExpenses([...expenses, formData]);
+    }
   };
 
   return (
@@ -216,7 +226,7 @@ function App() {
         expenses={expenses}
         onEdit={handleEditItem}
         onDelete={handleDeleteItem}
-        itemToEdit={itemToEdit}
+        formData={formData}
         handleChange={handleChange}
         handleSaveChanges={handleSaveChanges}
       />

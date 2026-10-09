@@ -1,11 +1,51 @@
-export default function InputBar({itemToEdit, handleChange, handleSaveChanges}) {
+export default function InputBar({
+  formData,
+  handleChange,
+  handleSaveChanges,
+}) {
   return (
-    <form onSubmit={handleSaveChanges}>
-      <input type="text" name="title" placeholder="Name" value={itemToEdit ? itemToEdit.title : ""} onChange={handleChange}/>
-      <input type="text" name="amount" placeholder="Amount" value={itemToEdit ? itemToEdit.amount : ""} onChange={handleChange}/>
-      <input type="text" name="category" placeholder="Category" value={itemToEdit ? itemToEdit.category : ""} onChange={handleChange}/>
-      <input type="text" name="date" placeholder="Date" value={itemToEdit ? itemToEdit.date : ""} onChange={handleChange}/>
-      <button>{itemToEdit ? "Save changes" : "Add item"}</button>
+    <form className="expense-form" onSubmit={handleSaveChanges}>
+      <label htmlFor="expense-title">Name
+      <input
+        id="expense-title"
+        type="text"
+        name="title"
+        placeholder="Name"
+        value={formData ? formData.title : ""}
+        onChange={handleChange}
+      />
+      </label>
+      <label htmlFor="expense-amount">Amount
+      <input
+        id="expense-amount"
+        type="text"
+        name="amount"
+        placeholder="Amount"
+        value={formData ? formData.amount : ""}
+        onChange={handleChange}
+      />
+      </label>
+      <label htmlFor="expense-category">Category
+      <input
+        id="expense-category"
+        type="text"
+        name="category"
+        placeholder="Category"
+        value={formData ? formData.category : ""}
+        onChange={handleChange}
+      />
+      </label>
+      <label htmlFor="expense-date">Date
+      <input
+        id="expense-date"
+        type="text"
+        name="date"
+        placeholder="Date"
+        value={formData ? formData.date : ""}
+        onChange={handleChange}
+      />
+      </label>
+      <button>{formData.id !== null ? "Save changes" : "Add item"}</button>{" "}
     </form>
   );
 }
