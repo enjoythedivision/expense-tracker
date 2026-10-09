@@ -1,122 +1,186 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [expenses, setExpenses] = useState([
+    {
+      id: 1,
+      title: "Coffee",
+      amount: 3.5,
+      category: "Food",
+      date: "2026-10-01",
+    },
+    {
+      id: 2,
+      title: "Groceries",
+      amount: 42.8,
+      category: "Food",
+      date: "2026-10-02",
+    },
+    {
+      id: 3,
+      title: "Bus ticket",
+      amount: 1.8,
+      category: "Transport",
+      date: "2026-10-02",
+    },
+    {
+      id: 4,
+      title: "Gas",
+      amount: 55,
+      category: "Transport",
+      date: "2026-10-03",
+    },
+    {
+      id: 5,
+      title: "T-shirt",
+      amount: 18.99,
+      category: "Shopping",
+      date: "2026-10-04",
+    },
+    {
+      id: 6,
+      title: "Lunch",
+      amount: 12.5,
+      category: "Food",
+      date: "2026-10-05",
+    },
+    {
+      id: 7,
+      title: "Cinema",
+      amount: 9,
+      category: "Entertainment",
+      date: "2026-10-05",
+    },
+    {
+      id: 8,
+      title: "Netflix",
+      amount: 10.99,
+      category: "Entertainment",
+      date: "2026-10-06",
+    },
+    {
+      id: 9,
+      title: "Phone case",
+      amount: 14.5,
+      category: "Shopping",
+      date: "2026-10-06",
+    },
+    {
+      id: 10,
+      title: "Breakfast",
+      amount: 6.2,
+      category: "Food",
+      date: "2026-10-07",
+    },
+    {
+      id: 11,
+      title: "Taxi",
+      amount: 11.4,
+      category: "Transport",
+      date: "2026-10-07",
+    },
+    {
+      id: 12,
+      title: "Books",
+      amount: 27.6,
+      category: "Shopping",
+      date: "2026-10-08",
+    },
+    {
+      id: 13,
+      title: "Gym membership",
+      amount: 30,
+      category: "Health",
+      date: "2026-10-08",
+    },
+    {
+      id: 14,
+      title: "Pharmacy",
+      amount: 8.75,
+      category: "Health",
+      date: "2026-10-09",
+    },
+    {
+      id: 15,
+      title: "Dinner",
+      amount: 24.3,
+      category: "Food",
+      date: "2026-10-09",
+    },
+    {
+      id: 16,
+      title: "Shoes",
+      amount: 64.99,
+      category: "Shopping",
+      date: "2026-09-28",
+    },
+    {
+      id: 17,
+      title: "Train ticket",
+      amount: 22,
+      category: "Transport",
+      date: "2026-09-25",
+    },
+    {
+      id: 18,
+      title: "Spotify",
+      amount: 7.99,
+      category: "Entertainment",
+      date: "2026-09-20",
+    },
+    {
+      id: 19,
+      title: "Supermarket",
+      amount: 51.35,
+      category: "Food",
+      date: "2026-09-18",
+    },
+    {
+      id: 20,
+      title: "Haircut",
+      amount: 15,
+      category: "Other",
+      date: "2026-09-15",
+    },
+    {
+      id: 21,
+      title: "Coffee with friends",
+      amount: 8.4,
+      category: "Food",
+      date: "2026-08-30",
+    },
+    {
+      id: 22,
+      title: "Headphones",
+      amount: 39.99,
+      category: "Shopping",
+      date: "2026-08-22",
+    },
+    {
+      id: 23,
+      title: "Doctor visit",
+      amount: 40,
+      category: "Health",
+      date: "2026-08-15",
+    },
+    {
+      id: 24,
+      title: "Parking",
+      amount: 5,
+      category: "Transport",
+      date: "2026-08-12",
+    },
+    {
+      id: 25,
+      title: "Concert ticket",
+      amount: 35,
+      category: "Entertainment",
+      date: "2026-08-05",
+    },
+  ]);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  return <></>;
 }
 
-export default App
+export default App;
