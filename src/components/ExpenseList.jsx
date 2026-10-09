@@ -4,7 +4,6 @@ export default function ExpenseList({ expenses, onEdit, onDelete }) {
   return (
     <div className="expense-table-scroll">
     <table>
-      <caption>All expenses <span>{expenses.length} entries</span></caption>
       <thead>
         <tr>
           <th scope="col">Title</th>

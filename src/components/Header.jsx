@@ -1,6 +1,6 @@
 import "./Header.css";
 
-export default function Header({ month, year }) {
+export default function Header() {
   const today = new Date();
 
   return (
