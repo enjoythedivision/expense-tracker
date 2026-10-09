@@ -24,6 +24,7 @@ export default function InputBar({
           id="expense-amount"
           type="number"
           required
+          min={0.01}
           name="amount"
           step={0.01}
           placeholder="Amount"
@@ -37,6 +38,7 @@ export default function InputBar({
           id="expense-category"
           type="text"
           name="category"
+          required
           placeholder="Category"
           value={formData ? formData.category : ""}
           onChange={handleChange}
@@ -47,6 +49,7 @@ export default function InputBar({
         <input
           id="expense-date"
           type="date"
+          required
           name="date"
           placeholder="Date"
           value={formData ? formData.date : ""}
