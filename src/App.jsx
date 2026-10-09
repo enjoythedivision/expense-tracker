@@ -182,10 +182,21 @@ function App() {
     },
   ]);
 
+  const [itemToEdit, setItemToEdit] = useState(null);
+
+  const handleDeleteItem = (id) => {
+    const updatedItems = expenses.filter(exp => exp.id !== id)
+    setExpenses(updatedItems);
+  };
+
+  const handleEditItem = (id) => {
+
+  };
+
   return (
     <>
       <Header />
-      <MainContent expenses={expenses}/>
+      <MainContent expenses={expenses} onEdit={handleEditItem} onDelete={handleDeleteItem}/>
     </>
   );
 }

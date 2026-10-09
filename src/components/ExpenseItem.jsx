@@ -1,11 +1,4 @@
-export default function ExpenseItem({ expense }) {
-
-  handleDeleteItem = (id) => {
-
-  };
-  handleEditItem = (id) => {
-    
-  };
+export default function ExpenseItem({ expense, onEdit, onDelete }) {
 
   return (
     <tr>
@@ -13,8 +6,8 @@ export default function ExpenseItem({ expense }) {
       <td>{expense.amount}</td>
       <td>{expense.category}</td>
       <td>{expense.date}</td>
-      <td onClick={() => handleDeleteItem(expense.id)}>Delete</td>
-      <td onClick={() => handleEditItem(expense.id)}>Edit</td>
+      <td onClick={() => onDelete(expense.id)}>Delete</td>
+      <td onClick={() => onEdit(expense.id)}>Edit</td>
     </tr>
   );
 }

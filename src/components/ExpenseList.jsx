@@ -1,6 +1,6 @@
 import ExpenseItem from "./ExpenseItem";
 
-export default function ExpenseList({ expenses }) {
+export default function ExpenseList({ expenses, onEdit, onDelete }) {
   return (
     <table>
       <thead>
@@ -10,7 +10,7 @@ export default function ExpenseList({ expenses }) {
           <th scope="col">Category</th>
           <th scope="col">Date</th>
         </tr>
-        {expenses.map((exp) => <ExpenseItem key={exp.id} expense={exp}/>)}
+        {expenses.map((exp) => <ExpenseItem key={exp.id} expense={exp} onDelete={onDelete} onEdit={onEdit}/>)}
       </thead>
     </table>
   );
