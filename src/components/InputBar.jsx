@@ -5,45 +5,53 @@ export default function InputBar({
 }) {
   return (
     <form className="expense-form" onSubmit={handleSaveChanges}>
-      <label htmlFor="expense-title">Name
-      <input
-        id="expense-title"
-        type="text"
-        name="title"
-        placeholder="Name"
-        value={formData ? formData.title : ""}
-        onChange={handleChange}
-      />
+      <label htmlFor="expense-title">
+        Name
+        <input
+          id="expense-title"
+          type="text"
+          name="title"
+          placeholder="Name"
+          required
+          maxLength={100}
+          value={formData ? formData.title : ""}
+          onChange={handleChange}
+        />
       </label>
-      <label htmlFor="expense-amount">Amount
-      <input
-        id="expense-amount"
-        type="text"
-        name="amount"
-        placeholder="Amount"
-        value={formData ? formData.amount : ""}
-        onChange={handleChange}
-      />
+      <label htmlFor="expense-amount">
+        Amount
+        <input
+          id="expense-amount"
+          type="number"
+          required
+          name="amount"
+          step={0.01}
+          placeholder="Amount"
+          value={formData ? formData.amount : ""}
+          onChange={handleChange}
+        />
       </label>
-      <label htmlFor="expense-category">Category
-      <input
-        id="expense-category"
-        type="text"
-        name="category"
-        placeholder="Category"
-        value={formData ? formData.category : ""}
-        onChange={handleChange}
-      />
+      <label htmlFor="expense-category">
+        Category
+        <input
+          id="expense-category"
+          type="text"
+          name="category"
+          placeholder="Category"
+          value={formData ? formData.category : ""}
+          onChange={handleChange}
+        />
       </label>
-      <label htmlFor="expense-date">Date
-      <input
-        id="expense-date"
-        type="text"
-        name="date"
-        placeholder="Date"
-        value={formData ? formData.date : ""}
-        onChange={handleChange}
-      />
+      <label htmlFor="expense-date">
+        Date
+        <input
+          id="expense-date"
+          type="date"
+          name="date"
+          placeholder="Date"
+          value={formData ? formData.date : ""}
+          onChange={handleChange}
+        />
       </label>
       <button>{formData.id !== null ? "Save changes" : "Add item"}</button>{" "}
     </form>
