@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Header from "./components/Header";
 import MainContent from "./components/MainContent";
@@ -182,6 +182,22 @@ function App() {
     },
   ]);
 
+  useEffect(() => { getExpenses(); }, [])
+
+  async function getExpenses() {
+
+    const response = await fetch("http://localhost:5158/expenses", {
+      method: "GET",
+    });
+
+    if (!response.ok) {
+      throw new Error('Could not fetch data');
+    }
+
+    const data = await response.json();
+    setExpenses(data);
+  }
+
   const [formData, setFormData] = useState({
     id: null,
     title: "",
@@ -203,7 +219,8 @@ function App() {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: (e.target.name === "amount" ? Number(e.target.value): e.target.value),
+      [e.target.name]:
+        e.target.name === "amount" ? Number(e.target.value) : e.target.value,
     });
   };
 
