@@ -222,6 +222,18 @@ function App() {
     getExpenses();
   }
 
+  async function deleteExpense(id) {
+    const response = await fetch(`http://localhost:5158/expenses/${id}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not delete expense");
+    }
+
+    getExpenses();
+  }
+
   const [formData, setFormData] = useState({
     id: null,
     title: "",
@@ -231,8 +243,7 @@ function App() {
   });
 
   const handleDeleteItem = (id) => {
-    const updatedItems = expenses.filter((exp) => exp.id !== id);
-    setExpenses(updatedItems);
+    deleteExpense(id);
   };
 
   const handleEditItem = (id) => {
