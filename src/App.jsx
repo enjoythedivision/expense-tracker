@@ -182,20 +182,44 @@ function App() {
     },
   ]);
 
-  useEffect(() => { getExpenses(); }, [])
+  useEffect(() => {
+    getExpenses();
+  }, []);
 
   async function getExpenses() {
-
     const response = await fetch("http://localhost:5158/expenses", {
       method: "GET",
     });
 
     if (!response.ok) {
-      throw new Error('Could not fetch data');
+      throw new Error("Could not fetch data");
     }
 
     const data = await response.json();
     setExpenses(data);
+  }
+
+  async function createExpense(formData) {
+    const payload = {
+      title: formData.title,
+      amount: Number(formData.amount),
+      category: formData.category,
+      date: formData.date,
+    };
+
+    const response = await fetch("http://localhost:5158/expenses", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not create expense");
+    }
+
+    getExpenses();
   }
 
   const [formData, setFormData] = useState({
@@ -232,11 +256,7 @@ function App() {
       );
       setExpenses(updatedItems);
     } else {
-      const newExpense = {
-        ...formData,
-        id: Date.now(),
-      };
-      setExpenses([...expenses, newExpense]);
+      createExpense(formData);
     }
 
     setFormData({
