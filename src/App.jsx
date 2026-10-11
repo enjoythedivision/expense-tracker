@@ -222,6 +222,30 @@ function App() {
     getExpenses();
   }
 
+  async function updateExpense(id) {
+    const payload = {
+      id: formData.id,
+      title: formData.title,
+      amount: Number(formData.amount),
+      category: formData.category,
+      date: formData.date,
+    };
+
+    const response = await fetch(`http://localhost:5158/expenses/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not update expense");
+    }
+
+    getExpenses();
+  }
+
   async function deleteExpense(id) {
     const response = await fetch(`http://localhost:5158/expenses/${id}`, {
       method: "DELETE",
@@ -262,10 +286,7 @@ function App() {
   const handleSaveChanges = (e) => {
     e.preventDefault();
     if (formData.id !== null) {
-      const updatedItems = expenses.map((exp) =>
-        exp.id === formData.id ? formData : exp,
-      );
-      setExpenses(updatedItems);
+      updateExpense(formData.id);
     } else {
       createExpense(formData);
     }
