@@ -271,8 +271,10 @@ function App() {
   };
 
   const handleEditItem = (id) => {
-    const item = expenses.filter((exp) => exp.id === id);
+    const item = expenses.find((exp) => exp.id === id);
+    if (item) {
     setFormData(...item);
+    }
   };
 
   const handleChange = (e) => {
