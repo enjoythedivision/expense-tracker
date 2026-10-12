@@ -53,8 +53,7 @@ function App() {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]:
-        e.target.name === "amount" ? Number(e.target.value) : e.target.value,
+      [e.target.name]: e.target.value,
     });
   };
 
